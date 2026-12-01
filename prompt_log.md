@@ -78,3 +78,8 @@ FX Hedging Prompt Stage 4
 **Verification and Corrections:** The workbook's formulas and named ranges were checked. The parity check showed a $1,110,158.85 difference between the forward and money-market hedges. Rather than changing the inputs to force the check to pass, the discrepancy was documented. The FX Hedging Lab's published formulas were compared with the workbook.
 
 **Reflection:** AI helped me update the financial model and identify discrepancies in the hedging calculations. I learned the importance of documenting market-data sources, checking formulas, and explaining differences instead of adjusting numbers to get the expected results.
+
+### Stage 5
+**Validate + Decision Memo:**  
+FX Hedging Prompt Stage 5
+**Date:** December 1, 2026
