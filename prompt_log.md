@@ -83,3 +83,11 @@ FX Hedging Prompt Stage 4
 **Validate + Decision Memo:**  
 FX Hedging Prompt Stage 5
 **Date:** December 1, 2026
+**Prompt 1 — Understanding the requirements and preparing validation:** I asked ChatGPT to help me complete Stage 5 using my existing GitHub project, Stage 4 workbook and market-data memo, and my professor's feedback.
+
+**AI output:** AI identified the required independent LLM execution, comparison table, hand verification, decision memo and specification retrospective. It retrieved the saved Stage 4 workbook results and helped prepare draft Markdown files. It recomputed the forward proceeds of $20,483,750, the money-market proceeds of $19,373,591.15 and the put floor of $18,893,000. It also explained why the $1,110,158.85 covered interest parity discrepancy must be reported instead of changing the forward input to force agreement.
+
+**Prompt 2 — Fresh LLM execution (complete after performing):** 
+
+**Verification and corrections:** 
+**Reflection (draft, revise in your own words after verification):** This stage helped me understand that producing a financial model is different from verifying that it is correct. The forward appears to be the preferred hedge under the current inputs, but the large parity difference demonstrates why assumptions and bank quotes need to be checked before making a recommendation. I also learned that a model specification should be detailed enough for another analyst or AI to reproduce the results without additional guidance. 
