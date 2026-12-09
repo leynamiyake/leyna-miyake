@@ -82,12 +82,58 @@ FX Hedging Prompt Stage 4
 ### Stage 5
 **Validate + Decision Memo:**  
 FX Hedging Prompt Stage 5
-**Date:** December 1, 2026
-**Prompt 1 — Understanding the requirements and preparing validation:** I asked ChatGPT to help me complete Stage 5 using my existing GitHub project, Stage 4 workbook and market-data memo, and my professor's feedback.
+**Date:** December 9, 2026
 
-**AI output:** AI identified the required independent LLM execution, comparison table, hand verification, decision memo and specification retrospective. It retrieved the saved Stage 4 workbook results and helped prepare draft Markdown files. It recomputed the forward proceeds of $20,483,750, the money-market proceeds of $19,373,591.15 and the put floor of $18,893,000. It also explained why the $1,110,158.85 covered interest parity discrepancy must be reported instead of changing the forward input to force agreement.
+### Prompt 1 — Understanding Stage 5 Requirements
 
-**Prompt 2 — Fresh LLM execution (complete after performing):** 
+**Purpose:** I wanted to understand the Stage 5 requirements and determine what I needed to complete using my previous Excel workbook, model specification, and market-data memo.
 
-**Verification and corrections:** 
-**Reflection (draft, revise in your own words after verification):** This stage helped me understand that producing a financial model is different from verifying that it is correct. The forward appears to be the preferred hedge under the current inputs, but the large parity difference demonstrates why assumptions and bank quotes need to be checked before making a recommendation. I also learned that a model specification should be detailed enough for another analyst or AI to reproduce the results without additional guidance. 
+**AI Assistance:** I asked ChatGPT to help me understand the assignment requirements and organize my validation analysis and decision memo. AI helped explain the importance of independently verifying the financial model and comparing the results of each hedging strategy.
+
+### Prompt 2 — Independent LLM Execution
+
+**Prompt Used:** Using only the two attached documents, independently compute all foreign exchange hedging outcomes for Scenario 17. Calculate the forward hedge, money-market hedge, currency put option, currency call option, and unhedged outcomes. Complete the sensitivity analysis, evaluate covered interest parity, and recommend the most appropriate hedging strategy to the CFO. Show your calculations and identify any assumptions or ambiguities in the provided documents.
+
+**LLM Used:** To be recorded after execution.
+
+**Execution Date:** To be recorded after execution.
+
+**AI Output and Verification:** The independent AI response and comparison with the Excel workbook will be documented in the validation analysis.
+
+### Prompt 3 — Hand Verification
+
+**Purpose:** I wanted to verify that the financial calculations in my Excel workbook were accurate.
+
+**AI Assistance:** ChatGPT helped break down the calculations for the forward contract, money-market hedge, currency options, and unhedged position. It also explained the covered interest parity discrepancy.
+
+**Reference Results:**
+
+- Forward hedge: $20,483,750.00
+- Money-market hedge: $19,373,591.15
+- Put option minimum net proceeds: $18,893,000.00
+- CIP-implied forward rate: 1.107062351 USD/EUR
+- Covered interest parity discrepancy: $1,110,158.85
+
+**Personal Verification:** The calculator verification will be recorded separately after completing the calculations independently.
+
+### Prompt 4 — Decision Memo and Professor Feedback
+
+**Purpose:** I asked ChatGPT to review my professor's feedback and help me improve my Stage 5 submission.
+
+**AI Assistance:** AI helped identify the missing requirements and improve my recommendation to the CFO. My original recommendation did not provide a specific alternative if the bank's confirmed forward rate was less favorable. AI helped calculate a break-even forward rate of 1.107062351 USD/EUR.
+
+**Corrections:** The recommendation was revised to use the forward hedge if the confirmed rate is at or above the break-even rate and the money-market hedge if the rate falls below it, assuming comparable costs and confirmed borrowing and investment rates. This gives the CFO a clearer decision-making process.
+
+### Prompt 5 — Repository Organization
+
+**Purpose:** I wanted to improve the organization and professional appearance of my GitHub repository based on my professor's feedback.
+
+**AI Assistance:** ChatGPT helped add a project section to my README, organize links to the previous stages, correct file names, fix broken links, and create a descriptive commit message on a revision branch.
+
+### Reflection
+
+Stage 5 demonstrated the importance of verifying financial calculations rather than relying entirely on AI-generated results. Even when the calculations are correct, it is important to document how the results were obtained and explain any differences between the financial models.
+
+The covered interest parity discrepancy also demonstrated how market-data assumptions can influence a financial recommendation. Providing a specific break-even rate makes the decision memo more useful to the CFO because it establishes a clear alternative if market conditions change.
+
+Another important takeaway from this project is that a detailed model specification is necessary for another analyst or AI to reproduce the results consistently. AI was useful for explaining calculations, organizing information, and improving the recommendation, but independent verification remains an important part of the process.
