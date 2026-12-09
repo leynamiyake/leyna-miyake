@@ -9,13 +9,10 @@
 
 The production test must take place in a fresh LLM conversation with no prior project history. Supply exactly the Stage 2 model specification and Stage 4 market-data memo. Do not supply the workbook or coach the model.
 
-**Proposed prompt (record the actual prompt after use):**
 
 > Using only the two attached documents, independently compute all foreign exchange hedging outcomes for Scenario 17. Calculate the forward hedge, money-market hedge, currency put option, currency call option, and unhedged outcomes. Complete the sensitivity analysis, evaluate covered interest parity, and recommend the most appropriate hedging strategy to the CFO. Show your calculations and identify any assumptions or ambiguities in the provided documents.
 
-**Run date / LLM:** [Complete after the independent run.]  
-**Exact two documents:** [Record the links or filenames actually supplied.]  
-**Raw LLM response:** [Append the unedited response in Appendix A or link to a saved file.]  
+**December 09, 2026 / LLM:** Chat GPT  
 **Independence note:** This validation draft was prepared with access to the existing workbook and is not itself the fresh-session test.
 
 ## 2. Inputs and comparison
