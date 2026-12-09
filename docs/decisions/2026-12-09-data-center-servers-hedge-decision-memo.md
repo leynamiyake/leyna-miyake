@@ -4,9 +4,9 @@
 
 **To:** Chief Financial Officer  
 **From:** Finance Team  
-**Date:** December 1, 2026  
+**Date:** December 9, 2026  
 **Subject:** Recommended hedge for the EUR 17.5 million receivable  
-**Status:** Draft recommendation using the November 20 Stage 4 market-data snapshot; independent LLM and Lab validation and tenor-matched quote review pending.
+**Basis:** November 20 Stage 4 market-data snapshot. Execution is conditional on confirmed rates and completion of the independent validation.
 
 ## A. Exposure Summary
 
@@ -40,7 +40,7 @@ I recommend hedging the full EUR 17,500,000 receivable using a 182-day forward c
 
 The covered interest parity check is an important qualification. The model's CIP-implied forward is 1.107062351 USD/EUR, whereas the assigned bank forward is 1.1705. The bank quote is higher by 0.063437649 USD/EUR, equivalent to $1,110,158.85 on the receivable. The difference is material and the parity check fails. The scenario quote is not a newly obtained executable dealer quote, and the overnight SOFR and €STR benchmarks do not directly represent the company's 182-day USD deposit and EUR borrowing rates. Different observation dates, tenor conventions, credit and liquidity spreads, and the indicative nature of the scenario quote may contribute to the mismatch. The gap should not be interpreted as a verified arbitrage opportunity.
 
-This finding does not change the preferred hedge type under the modeled assumptions, but it does change the execution decision. Before entering a contract, Treasury should obtain a firm maturity-matched forward quote, verify six-month borrowing and investment rates, and compare the net proceeds using consistent timing and transaction costs. If the actual forward is less attractive, the money-market hedge should be reconsidered, and current option quotes should be obtained if retaining upside is a priority. The recommendation is therefore conditional rather than an instruction to execute an unverified quote.
+I request approval to hedge 100% of the EUR 17,500,000 receivable using the following execution rule. If the firm 182-day forward rate is at least 1.107062351 USD/EUR (approximately the $19,373,591.15 money-market proceeds divided by EUR 17,500,000), execute the forward, assuming comparable transaction costs and credit terms. At equality, prefer the forward because it requires no separate loan or deposit. If the firm quote is below that threshold, execute the full money-market hedge instead: borrow approximately EUR 17,286,671.90, convert to USD 18,998,052.42 and invest for 182 days, targeting USD 19,373,591.15 at maturity, provided Treasury confirms the assumed borrowing and deposit rates, credit capacity and settlement timing. Before execution, replace the modeled rates and costs with firm, maturity-matched terms and recompute the break-even forward as net money-market proceeds divided by EUR 17,500,000 (adjusted for forward costs). If either hedge cannot be executed on those terms, return to the CFO for approval of revised terms rather than leaving the exposure unhedged by default. This is a conditional authorization for the hedge type, not approval to trade at an unverified quote.
 
 ## E. Executive Justification
 
@@ -50,4 +50,4 @@ The principal disadvantage is the loss of upside participation and the obligatio
 
 Overall, the forward is the preferred strategy under the existing scenario assumptions because it combines cash-flow certainty with the strongest modeled settlement proceeds. The appropriate next step is to verify the quote and tenor-matched interest rates, complete the independent LLM and Lab reconciliation, and update the analysis if market inputs change. This approach balances protection of operating liquidity with appropriate oversight of model and execution risk.
 
-**Supporting analysis:** [Stage 5 validation analysis](../../analysis/2026-12-01-data-center-servers-validation-analysis.md); [Stage 4 model](../../capabilities/fx-hedging/model.xlsx); Stage 4 market-data memo dated November 20, 2026. Figures are based on the saved Stage 4 inputs and should be updated if the professor's rate-horizon feedback results in revised rates.
+**Supporting analysis:** [Stage 5 validation analysis](../../analysis/2026-12-09-data-center-servers-validation-analysis.md); [Stage 4 model](../../capabilities/fx-hedging/model.xlsx); [Stage 4 market-data memo dated November 20, 2026](../../data/2026-11-20-%7Bscenario%7D-market-data-memo.md). Figures are based on the saved Stage 4 inputs and should be updated if the professor's rate-horizon feedback results in revised rates.

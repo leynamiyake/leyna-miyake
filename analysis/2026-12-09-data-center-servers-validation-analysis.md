@@ -2,8 +2,8 @@
 # FX Hedging — Stage 5 Validation Analysis
 
 **Scenario:** 17 — Data Center Servers  
-**Date:** December 1, 2026  
-**Status:** Draft; independent LLM run and observed Lab cross-check pending.
+**Date:** December 9, 2026  
+**Validation status:** Model arithmetic documented; fresh-session comparison, student calculator verification and observed Lab cross-check remain outstanding.
 
 ## 1. Independent LLM execution
 
@@ -59,7 +59,7 @@ After the independent run, fill all 15 rows. Label discrepancies as LLM calculat
 
 ## 3. Hand verification
 
-These calculations were independently recomputed from the Stage 4 inputs, retaining full precision until the final rounding. Review them with a calculator and record your own verification before submitting.
+These calculations were independently recomputed from the Stage 4 inputs, retaining full precision until the final rounding. The student calculator check has not yet been recorded. Recompute the forward, all three money-market steps and the put floor using a calculator (not Excel), then record the actual date, calculator used, independently obtained figures and any differences. The AI-assisted arithmetic below is a reference, not evidence that the student personally completed the check.
 
 | Outcome / step | Named-range formula | Arithmetic | Result |
 |---|---|---|---:|
