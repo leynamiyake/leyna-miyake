@@ -119,4 +119,359 @@ A further limitation is that the Stage 4 market-data memo already reports severa
 
 ## Appendix A — Raw independent LLM output
 
-[Paste the entire original response without edits or link to the saved raw response.]
+# Scenario 17 – Independent FX Hedging Validation Analysis
+
+**LLM:** ChatGPT (GPT-6.2)  
+**Execution Date:** December 9, 2026  
+**Scenario:** 17 – Data Center Servers
+
+## 1. Objective and Sources
+
+The objective of this analysis is to independently calculate all foreign exchange hedging outcomes for a EUR 17,500,000 receivable due in 182 days, evaluate covered interest parity, complete a sensitivity analysis, and recommend a hedging strategy to the CFO.
+
+Only the following two documents were used:
+
+- Stage 2 – Model Specification
+- Stage 4 – Market Data Memo
+
+The calculations were performed independently without accessing the Excel workbook, Stage 5 validation analysis, or existing decision memo.
+
+## 2. Model Inputs
+
+The updated Stage 4 values take precedence over the Stage 2 placeholder values.
+
+| Named Range | Stage 2 Value | Stage 4 Value Used |
+|---|---:|---:|
+| FC_AMT | 17,500,000 | 17,500,000 |
+| S0_in | 1.1170 | 1.0990 |
+| F0_in | 1.12645 | 1.1705 |
+| R_USD | 4.285% | 3.910% |
+| R_FC | 2.590% | 2.441% |
+| K_PUT | 1.1170 | 1.0990 |
+| K_CALL | 1.1170 | 1.0990 |
+| PREM_PUT | 0.0194 | 0.0194 |
+| PREM_CALL | 0.0150 | 0.0296 |
+| T_DAYS | 182 | 182 |
+
+All exchange rates are expressed in USD per EUR. Interest rates are calculated using the simple ACT/360 convention.
+
+Time factor = 182 / 360 = 0.505555556
+
+## 3. Forward Contract
+
+The forward contract allows the company to sell its euro receivable at a predetermined exchange rate.
+
+Formula:
+
+Forward Proceeds = FC_AMT × F0_in
+
+Calculation:
+
+17,500,000 × 1.1705 = $20,483,750.00
+
+**Forward Proceeds: $20,483,750.00**
+
+Effective Exchange Rate: 1.1705 USD/EUR
+
+The forward contract eliminates exchange rate uncertainty by locking in the dollar value of the receivable.
+
+## 4. Money-Market Hedge
+
+The money-market hedge involves borrowing euros today, converting them into U.S. dollars, and investing the dollars until settlement.
+
+Step 1: Calculate the foreign interest factor.
+
+1 + (0.02441 × 182 / 360) = 1.012340611
+
+Step 2: Calculate the amount of euros to borrow.
+
+17,500,000 / 1.012340611 = EUR 17,286,671.90
+
+Step 3: Convert the borrowed euros into U.S. dollars.
+
+17,286,671.9046 × 1.0990 = $18,998,052.42
+
+Step 4: Calculate the domestic interest factor.
+
+1 + (0.03910 × 182 / 360) = 1.019767222
+
+Step 5: Calculate the investment value at maturity.
+
+18,998,052.4232 × 1.019767222 = $19,373,591.15
+
+**Money-Market Hedge Proceeds: $19,373,591.15**
+
+Effective Exchange Rate:
+
+19,373,591.15 / 17,500,000 = 1.107062351 USD/EUR
+
+The euro receivable received at maturity is used to repay the euro loan, including interest.
+
+## 5. Currency Put Option
+
+A euro put option gives the company the right, but not the obligation, to sell euros at the strike price. This protects the company against euro depreciation while allowing it to benefit from appreciation.
+
+Step 1: Calculate the total premium.
+
+17,500,000 × 0.0194 = $339,500.00
+
+Step 2: Calculate the gross proceeds assuming the settlement rate equals the updated spot rate.
+
+Put Proceeds = FC_AMT × MAX(S_T, K_PUT) − Total Premium
+
+17,500,000 × MAX(1.0990, 1.0990) = $19,232,500.00
+
+Step 3: Subtract the premium.
+
+19,232,500 − 339,500 = $18,893,000.00
+
+**Put Option Net Proceeds: $18,893,000.00**
+
+Minimum Effective Exchange Rate:
+
+1.0990 − 0.0194 = 1.0796 USD/EUR
+
+The put option establishes minimum net proceeds of $18,893,000 under the model's premium convention while allowing the company to benefit from favorable exchange rate movements.
+
+## 6. Currency Call Option
+
+The Stage 4 memo specifies that the currency call option is evaluated from the perspective of a euro payable rather than a euro receivable.
+
+Step 1: Calculate the total premium.
+
+17,500,000 × 0.0296 = $518,000.00
+
+Step 2: Calculate the gross purchase cost.
+
+Call Cost = FC_AMT × MIN(S_T, K_CALL) + Total Premium
+
+17,500,000 × MIN(1.0990, 1.0990) = $19,232,500.00
+
+Step 3: Add the premium.
+
+19,232,500 + 518,000 = $19,750,500.00
+
+**Call Option Net Cost: $19,750,500.00**
+
+Maximum Effective Purchase Rate:
+
+1.0990 + 0.0296 = 1.1286 USD/EUR
+
+The call option protects against euro appreciation. However, it is not an appropriate direct hedge for Scenario 17 because the company holds a foreign currency receivable rather than a payable.
+
+## 7. Unhedged Position
+
+If the company chooses not to hedge, its dollar proceeds depend entirely on the exchange rate at settlement.
+
+Formula:
+
+Unhedged Proceeds = FC_AMT × S_T
+
+Calculation:
+
+17,500,000 × 1.0990 = $19,232,500.00
+
+**Unhedged Proceeds: $19,232,500.00**
+
+Effective Exchange Rate: 1.0990 USD/EUR
+
+The company remains fully exposed to both euro depreciation and appreciation.
+
+## 8. Summary of Hedging Outcomes
+
+| Hedging Strategy | Net Proceeds or Cost | Effective Rate |
+|---|---:|---:|
+| Forward Contract | $20,483,750.00 | 1.1705 |
+| Money-Market Hedge | $19,373,591.15 | 1.107062351 |
+| Currency Put Option | $18,893,000.00 | 1.0796 |
+| Currency Call Option (Payable Cost) | $19,750,500.00 | 1.1286 |
+| Unhedged Position | $19,232,500.00 | 1.0990 |
+
+The forward contract generates the highest net receivable proceeds at the baseline settlement exchange rate.
+
+## 9. Sensitivity Analysis
+
+The sensitivity analysis evaluates 11 possible settlement exchange rates ranging from 95% to 105% of the updated spot exchange rate, increasing in increments of 1%.
+
+Formula:
+
+Settlement Exchange Rate = S0_in × (1 + Percentage Change)
+
+Lower Endpoint:
+
+1.0990 × 0.95 = 1.04405
+
+Upper Endpoint:
+
+1.0990 × 1.05 = 1.15395
+
+### Sensitivity Table
+
+All monetary amounts are expressed in USD.
+
+| Change | Settlement Rate | Unhedged | Forward | Money Market | Put Option | Call Cost |
+|---:|---:|---:|---:|---:|---:|---:|
+| -5% | 1.04405 | 18,270,875 | 20,483,750 | 19,373,591.15 | 18,893,000 | 18,788,875 |
+| -4% | 1.05504 | 18,463,200 | 20,483,750 | 19,373,591.15 | 18,893,000 | 18,981,200 |
+| -3% | 1.06603 | 18,655,525 | 20,483,750 | 19,373,591.15 | 18,893,000 | 19,173,525 |
+| -2% | 1.07702 | 18,847,850 | 20,483,750 | 19,373,591.15 | 18,893,000 | 19,365,850 |
+| -1% | 1.08801 | 19,040,175 | 20,483,750 | 19,373,591.15 | 18,893,000 | 19,558,175 |
+| 0% | 1.09900 | 19,232,500 | 20,483,750 | 19,373,591.15 | 18,893,000 | 19,750,500 |
+| +1% | 1.10999 | 19,424,825 | 20,483,750 | 19,373,591.15 | 19,085,325 | 19,750,500 |
+| +2% | 1.12098 | 19,617,150 | 20,483,750 | 19,373,591.15 | 19,277,650 | 19,750,500 |
+| +3% | 1.13197 | 19,809,475 | 20,483,750 | 19,373,591.15 | 19,469,975 | 19,750,500 |
+| +4% | 1.14296 | 20,001,800 | 20,483,750 | 19,373,591.15 | 19,662,300 | 19,750,500 |
+| +5% | 1.15395 | 20,194,125 | 20,483,750 | 19,373,591.15 | 19,854,625 | 19,750,500 |
+
+Note: The call option column represents payable costs rather than receivable proceeds.
+
+### Sensitivity Analysis Interpretation
+
+- The forward contract produces the highest proceeds across all 11 settlement scenarios.
+- The money-market hedge remains constant regardless of exchange rate movements.
+- The put option establishes minimum proceeds of $18,893,000 while retaining upside potential.
+- The unhedged position increases or decreases proportionally with the settlement exchange rate.
+- The call option establishes a maximum payable cost of $19,750,500 but is not appropriate for the company's receivable exposure.
+
+## 10. Covered Interest Parity
+
+Covered interest parity establishes the theoretical relationship between the spot exchange rate, forward exchange rate, domestic interest rate, and foreign interest rate.
+
+Formula:
+
+CIP-Implied Forward = S0_in × [(1 + R_USD × T) / (1 + R_FC × T)]
+
+Calculation:
+
+CIP-Implied Forward = 1.0990 × [(1 + 0.03910 × 182/360) / (1 + 0.02441 × 182/360)]
+
+= 1.0990 × (1.019767222 / 1.012340611)
+
+= 1.107062351 USD/EUR
+
+### Parity Comparison
+
+| Measurement | Result |
+|---|---:|
+| Scenario Forward Rate | 1.170500000 |
+| CIP-Implied Forward Rate | 1.107062351 |
+| Forward Rate Difference | 0.063437649 |
+| Forward Proceeds | $20,483,750.00 |
+| Money-Market Proceeds | $19,373,591.15 |
+| Difference in Proceeds | $1,110,158.85 |
+| Parity Status | FAIL |
+
+The forward rate difference is calculated as follows:
+
+1.1705 − 1.107062351 = 0.063437649 USD/EUR
+
+The corresponding difference in dollar proceeds is:
+
+20,483,750 − 19,373,591.15 = $1,110,158.85
+
+Covered interest parity does not hold under the supplied inputs. The scenario forward rate is approximately 5.73% higher than the theoretical forward rate. This difference is material and cannot reasonably be attributed to rounding.
+
+However, this discrepancy should not automatically be interpreted as an executable arbitrage opportunity. The forward rate is retained from the assignment, while the domestic and foreign interest rates are overnight benchmark proxies rather than actual executable 182-day borrowing and investment rates.
+
+The original forward rate should remain unchanged, and the failed parity check should be documented.
+
+## 11. Break-Even Analysis
+
+### Put Option Versus Forward Contract
+
+The settlement exchange rate at which the put option generates the same proceeds as the forward contract is calculated as follows:
+
+17,500,000 × (S_T − 0.0194) = 20,483,750
+
+S_T − 0.0194 = 1.1705
+
+S_T = 1.1705 + 0.0194
+
+**Break-Even Exchange Rate: 1.1899 USD/EUR**
+
+The euro must appreciate to 1.1899 USD/EUR before the put option matches the forward contract's net proceeds.
+
+### Unhedged Position Versus Forward Contract
+
+17,500,000 × S_T = 20,483,750
+
+S_T = 20,483,750 / 17,500,000
+
+**Break-Even Exchange Rate: 1.1705 USD/EUR**
+
+Both break-even rates exceed the upper sensitivity endpoint of 1.15395 USD/EUR. This explains why the forward contract performs best throughout the modeled sensitivity range.
+
+## 12. Assumptions and Ambiguities
+
+1. **Conflicting Inputs:** The updated Stage 4 market data values override the placeholder values provided in the Stage 2 model specification.
+
+2. **Currency Quotation:** All exchange rates are interpreted as USD per EUR, based on the named-range input units.
+
+3. **Settlement Date:** The Stage 2 specification labels a dollar valuation as the settlement date. The analysis instead uses the documented 182-day settlement period.
+
+4. **Settlement Exchange Rate:** The updated spot rate of 1.0990 is used as the baseline settlement scenario. This is an assumption rather than a forecast of the actual future exchange rate.
+
+5. **Interest Rate Convention:** Interest rates are calculated using simple interest and the ACT/360 day-count convention.
+
+6. **Interest Rate Proxies:** SOFR and €STR are overnight benchmark rates rather than actual 182-day borrowing and investment rates. This may contribute to the covered interest parity discrepancy.
+
+7. **Forward Rate:** The forward rate of 1.1705 is a scenario-assigned value rather than a verified executable market quote.
+
+8. **Option Premiums:** The option premiums are retained from the scenario despite the updated strike prices. Therefore, these premiums may not accurately reflect current market pricing.
+
+9. **Premium Timing:** Option premiums are directly subtracted from receivable proceeds or added to payable costs without adjusting for the time value of money.
+
+10. **Call Option:** The call option is evaluated as a euro payable hedge. It is not treated as a direct hedge of the company's euro receivable.
+
+11. **Transaction Costs:** The model excludes bid-ask spreads, bank fees, taxes, and additional financing costs.
+
+12. **Sensitivity Range:** The analysis only evaluates exchange rate movements between -5% and +5%. More extreme exchange rate movements remain possible.
+
+13. **Parity Tolerance:** The exact numerical tolerance required to pass the covered interest parity check is not specified in the two documents. However, the observed discrepancy is clearly material.
+
+## 13. Recommendation to the CFO
+
+Based on the supplied model inputs, the forward contract is the preferred hedging strategy for Scenario 17. This is an academic evaluation of the corporate hedging model, not professional financial advice.
+
+The forward contract locks in modeled proceeds of $20,483,750, exceeding the money-market hedge by $1,110,158.85. It also generates the highest proceeds across all 11 sensitivity scenarios. By locking in the exchange rate, the company can eliminate foreign exchange uncertainty and improve cash flow predictability.
+
+Although the currency put option provides downside protection and allows the company to benefit from euro appreciation, the premium of $339,500 reduces its net proceeds. The unhedged position exposes the company to exchange rate risk, while the currency call option is inappropriate for the company's receivable exposure.
+
+However, the covered interest parity discrepancy raises concerns about whether the modeled forward rate is realistically available in the market. Before executing the forward contract, the CFO should obtain an executable 182-day forward quote and comparable borrowing and investment rates.
+
+Therefore, the forward contract is recommended conditionally, subject to verification of the quoted forward rate and applicable transaction costs.
+
+## 14. Independent Validation Results
+
+| Validation Test | Result |
+|---|---|
+| Forward Calculation | MATCH |
+| Money-Market Calculation | MATCH |
+| Put Option Calculation | MATCH |
+| Call Option Calculation | MATCH |
+| Baseline Unhedged Calculation | CALCULATED |
+| Sensitivity Lower Endpoint | MATCH |
+| Sensitivity Upper Endpoint | MATCH |
+| Sensitivity Row Count | PASS – 11 Rows |
+| Put Option Floor | PASS |
+| CIP-Implied Forward Calculation | MATCH |
+| Covered Interest Parity Condition | FAIL |
+
+## 15. Conclusion
+
+All five hedging outcomes were independently calculated using the Stage 2 model specification and Stage 4 market data memo. The calculations reproduced the reference figures documented in the Stage 4 memo, including the forward proceeds, money-market proceeds, option premiums, option outcomes, and CIP-implied forward rate.
+
+The primary issue identified was the material discrepancy between the scenario-assigned forward rate and the theoretical CIP-implied forward rate. This discrepancy should be retained and disclosed rather than eliminated by changing the model inputs.
+
+The forward contract is the preferred strategy under the supplied assumptions because it generates the highest modeled proceeds and eliminates exchange rate uncertainty.
+
+### Validation Limitations
+
+The independent calculations were compared against the reference figures in the Stage 4 market data memo, not directly against the Excel workbook or the interactive FX Hedging Lab. No live Lab execution or workbook inspection is claimed.
+
+No external market data was retrieved during this analysis. Only the two specified GitHub documents were used as sources.
+
+### Source Documents
+
+- Stage 2 – Model Specification: https://github.com/leynamiyake/leyna-miyake/blob/main/docs/capabilities/fx-hedging/spec.md
+- Stage 4 – Market Data Memo: https://github.com/leynamiyake/leyna-miyake/blob/main/data/2026-11-20-%7Bscenario%7D-market-data-memo.md
