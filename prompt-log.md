@@ -90,4 +90,12 @@ FX Hedging Prompt Stage 5
 **Prompt 2 — Fresh LLM execution (complete after performing):** 
 
 **Verification and corrections:** 
-**Reflection (draft, revise in your own words after verification):** This stage helped me understand that producing a financial model is different from verifying that it is correct. The forward appears to be the preferred hedge under the current inputs, but the large parity difference demonstrates why assumptions and bank quotes need to be checked before making a recommendation. I also learned that a model specification should be detailed enough for another analyst or AI to reproduce the results without additional guidance. 
+**Reflection (draft, revise in your own words after verification):** This stage helped me understand that producing a financial model is different from verifying that it is correct. The forward appears to be the preferred hedge under the current inputs, but the large parity difference demonstrates why assumptions and bank quotes need to be checked before making a recommendation. I also learned that a model specification should be detailed enough for another analyst or AI to reproduce the results without additional guidance.
+
+### Stage 5 — December 9, 2026 feedback response
+
+**Prompt used:** I shared my professor's Stage 5 grading feedback and asked ChatGPT for help completing the project.
+
+**AI assistance:** ChatGPT reviewed the existing files and Stage 5 instructions, calculated the forward/money-market break-even rate (1.107062351 USD/EUR), proposed a specific fallback decision rule, and reorganized the README and Stage 5 filenames. No fresh LLM output or personal calculator check was claimed. The original Stage 2 specification and Stage 4 memo were kept unchanged for the independent test.
+
+**Outstanding evidence:** Record the exact fresh-session prompt, date, model, unedited response, comparison results and personal calculator verification before marking Stage 5 complete. Revise the reflection after those steps.
